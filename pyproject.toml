@@ -3,13 +3,17 @@ name = "homework-22-django-basics"
 version = "0.1.0"
 description = ""
 authors = [
-    {name = "Maksim Obroskov",email = "CAPITANRB-107@yandex.ru"}
+    { name = "Maksim Obroskov", email = "CAPITANRB-107@yandex.ru" }
 ]
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
+    "django>=5.0,<6.0",
+    "psycopg2-binary>=2.9,<3.0",
+    "pillow>=10.0,<11.0",
+    "ipython>=8.0,<9.0",
+    "python-dotenv>=1.0,<2.0",
 ]
-
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
