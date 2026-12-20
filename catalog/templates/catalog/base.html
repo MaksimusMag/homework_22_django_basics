@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Магазин{% endblock %}</title>
+    <style>
+        body { font-family: sans-serif; margin: 0; padding: 0; }
+        header { background: #333; color: white; padding: 10px; }
+        nav ul { list-style: none; padding: 0; display: flex; gap: 15px; }
+        nav a { color: white; text-decoration: none; }
+        main { padding: 20px; }
+        footer { background: #eee; padding: 10px; text-align: center; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <header>
+        {% include "catalog/menu.html" %}
+    </header>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Магазин. Все права защищены.</p>
+    </footer>
+</body>
+</html>
