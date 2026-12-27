@@ -1,15 +1,38 @@
-from django.shortcuts import render
+from django.views.generic import ListView, DetailView, CreateView, TemplateView
+from django.urls import reverse_lazy
+from .models import Product
+from .forms import AddProductForm
 
 
-def home(request):
-    return render(request, "catalog/home.html")
+class HomeView(ListView):
+    """Главная страница со списком товаров и пагинацией."""
+    model = Product
+    template_name = "catalog/home.html"
+    context_object_name = "page_obj"
+    paginate_by = 3
 
 
-def contacts(request):
-    message_sent = False
-    if request.method == "POST":
-        # Здесь можно добавить логику отправки (сохранение в БД, email и т.д.)
-        # Для домашки пока просто показываем сообщение об успехе
-        message_sent = True
+class ContactsView(TemplateView):
+    """Страница контактов."""
+    template_name = "catalog/contacts.html"
 
-    return render(request, "catalog/contacts.html", {"message_sent": message_sent})
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        if self.request.method == "POST":
+            context["message_sent"] = True
+        return context
+
+
+class ProductDetailView(DetailView):
+    """Отображение подробной информации о товаре."""
+    model = Product
+    template_name = "catalog/product_detail.html"
+    context_object_name = "product"
+
+
+class AddProductView(CreateView):
+    """Добавление нового товара."""
+    model = Product
+    form_class = AddProductForm
+    template_name = "catalog/add_product.html"
+    success_url = reverse_lazy("home")

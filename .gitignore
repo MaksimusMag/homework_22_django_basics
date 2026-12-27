@@ -4,3 +4,7 @@ __pycache__/
 env/
 *.sqlite3
 db.sqlite3
+.env
+fix_fixtures.py
+media/
+staticfiles/
