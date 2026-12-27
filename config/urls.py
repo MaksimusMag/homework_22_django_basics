@@ -4,6 +4,7 @@ from django.urls import include, path
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("", include("catalog.urls")),
+    path("blogs/", include("blog.urls")),  # <-- Подключение блога
 ]
 
 from django.conf import settings

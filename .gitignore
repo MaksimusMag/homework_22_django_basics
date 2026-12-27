@@ -6,3 +6,5 @@ env/
 db.sqlite3
 .env
 fix_fixtures.py
+media/
+staticfiles/
